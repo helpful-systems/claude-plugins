@@ -20,14 +20,16 @@ What it does:
 - Reads your mail through your mail connector: marketing mail from the last 60 days and Informed Delivery digests.
 - With your yes: opens or POSTs to senders' unsubscribe links, and sends unsubscribe emails from your account where a sender only offers that.
 - Visits letterstream.com, optoutprescreen.com, dmachoice.org and companies' own opt-out pages.
-- Writes and runs a short Python program to make the letter PDFs. It sends nothing.
-- If you choose LetterStream: uploads one PDF of the letters (your names, your address and the companies' addresses) to your LetterStream account.
+- With your yes: fills in companies' own opt-out forms with your names and address.
+- Installs reportlab and pypdf from PyPI if they're missing, then writes and runs a short Python program to make the letter PDFs. The program itself sends nothing.
+- If you choose LetterStream: signs in through your password manager if you allow it (otherwise you sign in), and uploads one PDF of the letters (your names, your address and the companies' addresses) to your LetterStream account.
+- Keeps a plain list of the senders handled, with the date, in your chat or files, so a later check knows what was done.
 
 Nothing goes anywhere else. No analytics or tracking.
 
 ## Ground rules
 
-Nothing is sent, paid or signed without your yes. Account sign-ups, terms boxes, signatures and payment stay yours.
+Nothing is sent or signed without your yes. Account sign-ups, terms boxes and signatures stay yours, and you always pay yourself: Claude stops at the payment page, tells you the total and hands it back to you.
 
 Install:
 
