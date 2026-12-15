@@ -7,6 +7,18 @@
     "name": "helpful systems"
   },
   "repository": "https://github.com/helpful-systems/claude-plugins",
+  "documentationUrl": "https://github.com/helpful-systems/claude-plugins/blob/main/plugins/stop-spam/README.md",
+  "supportUrl": "https://github.com/helpful-systems/claude-plugins/issues",
+  "privacyPolicyUrl": "https://github.com/helpful-systems/claude-plugins/blob/main/PRIVACY.md",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "spam",
+    "junk mail",
+    "unsubscribe",
+    "opt-out",
+    "catalogs",
+    "postal mail",
+    "email cleanup"
+  ]
 }
