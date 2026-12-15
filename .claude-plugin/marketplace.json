@@ -1,0 +1,15 @@
+{
+  "name": "helpful-systems",
+  "owner": {
+    "name": "helpful systems"
+  },
+  "metadata": {
+    "description": "Small, useful Claude Code plugins from helpful systems."
+  },
+  "plugins": [
+    {
+      "name": "stop-spam",
+      "source": "./plugins/stop-spam"
+    }
+  ]
+}
