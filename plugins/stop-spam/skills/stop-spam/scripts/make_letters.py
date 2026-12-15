@@ -4,7 +4,7 @@
 Usage:
     python3 make_letters.py letters.json OUTPUT_FOLDER
 
-Needs: pip install reportlab pypdf
+Needs: python3 -m pip install "reportlab>=4,<6" "pypdf>=4,<7"
 
 letters.json looks like letters.example.json. Every letter comes out as
 exactly one page, with the recipient's address in the same spot on every
@@ -122,11 +122,15 @@ def main(cfg_path, out):
             if ADDR_X + stringWidth(line, "Helvetica", 11) >= ADDR_MAX_X:
                 raise SystemExit(f"{item['name']}: address line too long for the window: {line!r}")
         kind = item.get("kind", "house")
+        if kind not in ("house", "org", "credit", "former"):
+            raise SystemExit(f"{item['name']}: kind must be house, org, credit or former")
         if kind == "former":
             who = item["former_name"]
             subject, body = f"Re: {who} is not at this address", former(who)
         else:
             subject, body = subjects[kind], {"house": house, "org": org, "credit": credit}[kind]
+        if stringWidth(subject, "Helvetica-Bold", 11) > LETTER[0] - 2.0 * inch:
+            raise SystemExit(f"{item['name']}: subject line too long for the page. Shorten the name.")
         safe = re.sub(r'[\\/:*?"<>|]+', "-", item["name"]).strip(" .-") or "sender"
         path = os.path.join(out, f"Opt-out letter - {safe}.pdf")
         c = canvas.Canvas(path, pagesize=LETTER)

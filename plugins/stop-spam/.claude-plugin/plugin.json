@@ -1,10 +1,12 @@
 {
   "name": "stop-spam",
-  "version": "0.1.1",
+  "displayName": "Stop Spam",
+  "version": "0.1.2",
   "description": "Clears junk email and junk postal mail for a household.",
   "author": {
     "name": "helpful systems"
   },
+  "repository": "https://github.com/helpful-systems/claude-plugins",
   "license": "MIT",
   "icon": "./icon.png"
 }
