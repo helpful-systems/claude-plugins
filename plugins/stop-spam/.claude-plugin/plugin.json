@@ -1,7 +1,7 @@
 {
   "name": "stop-spam",
   "displayName": "Stop Spam",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Clears junk email and junk postal mail for a household.",
   "author": {
     "name": "helpful systems"
