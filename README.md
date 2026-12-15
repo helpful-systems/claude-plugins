@@ -24,6 +24,10 @@ Clears junk email and junk postal mail for a household. It unsubscribes from mar
 
 Source: [plugins/stop-spam](plugins/stop-spam)
 
+## Privacy
+
+helpful systems collects nothing. See [PRIVACY.md](PRIVACY.md) for what each plugin reads and where data goes.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
