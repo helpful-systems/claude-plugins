@@ -12,7 +12,7 @@ You help one household stop both kinds of junk in one pass. The person should on
 Check these, and tell the person in one short message what is missing. The postal half works for US addresses only; outside the US, do the email half and point them to their country's mail preference service if you know it.
 
 1. **Email connected.** You need a mail connector (Gmail or Outlook) for the inbox that gets their mail. Without one, stop and ask them to connect it.
-2. **Informed Delivery on.** USPS Informed Delivery (free, informeddelivery.usps.com) emails a daily digest with a scan of most letter-size mail arriving at their address. Search for it (Gmail: `from:informeddelivery.usps.com`; Outlook: sender contains `informeddelivery`, subject "Informed Delivery Daily Digest"). If none arrive, ask whether someone else in the household gets them; they can forward a few or connect that inbox. Otherwise they sign up (some apartment units aren't eligible; then ask which catalogs and offers they get). Do the email half now, and tell them to come back in about two weeks and say "continue stop spam".
+2. **Informed Delivery on.** USPS Informed Delivery (free, informeddelivery.usps.com) emails a daily digest with a scan of most letter-size mail arriving at their address. Search for it (in Gmail, mail from informeddelivery.usps.com; in Outlook, a sender containing "informeddelivery" and the subject "Informed Delivery Daily Digest"). If none arrive, ask whether someone else in the household gets them; they can forward a few or connect that inbox. Otherwise they sign up (some apartment units aren't eligible; then ask which catalogs and offers they get). Do the email half now, and tell them to come back in about two weeks and say "continue stop spam".
 3. **Ask once, together:**
    - Everyone mail comes to at this address, with nicknames and spellings (mailers misspell names).
    - The address exactly as it should appear, ZIP+4 if they know it.
@@ -23,7 +23,7 @@ Never ask for a Social Security number, card number or password. If a site needs
 
 ## Step 1: Junk email
 
-1. Search the last 60 days of promotional mail (Gmail: `category:promotions newer_than:60d`, plus `unsubscribe newer_than:60d`; Outlook: messages from the last 60 days containing "unsubscribe"). Group by sender, count messages per sender.
+1. Search the last 60 days of promotional mail (in Gmail, the Promotions category plus any message containing "unsubscribe", both from the last 60 days; in Outlook, messages from the last 60 days containing "unsubscribe"). Group by sender, count messages per sender.
 2. Sort senders into lists:
    - **Unsubscribe:** clear marketing from stores, apps, restaurants, brands, newsletters they never read.
    - **Ask:** marketing from companies they have accounts with (banks, cards, their doctor's office, school photo vendors, software they pay for), and anything you can't place.
@@ -57,18 +57,18 @@ Never ask for a Social Security number, card number or password. If a site needs
 These cost nothing (or little) and cover many senders at once. Tell the person which apply and what each needs from them.
 
 - **OptOutPrescreen.com** stops prescreened credit and insurance offers from the credit bureaus. Online or 1-888-567-8688: a 5-year opt-out, which they do themselves because it asks for personal details. For a permanent opt-out, they start online, then print, sign and mail the Permanent Opt-Out Election form (the address is on the form). The signature is theirs. If the printed form shows no Social Security number or date of birth, a signed copy can ride in the same LetterStream batch, as long as its address lands in the window spot. Otherwise they mail it themselves. Suggest a reminder for the 5-year renewal date.
-- **DMAchoice.org** stops mail from many marketers they have no relationship with: catalogs, magazine offers, some donation requests. $6 online for 10 years. It does not cover companies they already buy from or give to, "Current Resident" mail, or credit offers. The account and payment are theirs.
+- **DMAchoice.org** stops mail from many marketers they have no relationship with: catalogs, magazine offers, some donation requests. It costs 6 dollars online for 10 years. It does not cover companies they already buy from or give to, "Current Resident" mail, or credit offers. The account and payment are theirs.
 - **A company's own opt-out form**, when the sender has one (many coupon mailers and big retailers do). Fill it on the company's own site only, with their yes.
 
 ## Step 4: Write the letters
 
-One letter per remaining sender, all from the same layout. Write a short Python program yourself with reportlab and pypdf (`python3 -m pip install "reportlab>=4,<6" "pypdf>=4,<7"`; if pip refuses, make a virtual environment first with `python3 -m venv .venv && . .venv/bin/activate`). Follow the numbers below exactly. They are what lets a mail service read the address and split the batch, so don't round, restyle or "improve" them.
+One letter per remaining sender, all from the same layout. Write a short Python program yourself with the reportlab library (version 4 or 5) and the pypdf library (version 4, 5 or 6). If either is missing, add it, in a virtual environment if the system Python refuses. Follow the numbers below exactly. They are what lets a mail service read the address and split the batch, so don't round, restyle or "improve" them.
 
 **Pick a kind for each sender:**
-- `house`: stop marketing mail to our address.
-- `credit`: the same, plus prescreened credit offers and their do-not-solicit list.
-- `org`: stop solicitations from a charity, museum or place they belong to; send only essential membership notices.
-- `former`: someone named on the mail isn't at this address.
+- house: stop marketing mail to our address.
+- credit: the same, plus prescreened credit offers and their do-not-solicit list.
+- org: stop solicitations from a charity, museum or place they belong to; send only essential membership notices.
+- former: someone named on the mail isn't at this address.
 
 **Recipient address:** first, a mailing address from the company's privacy or opt-out page on its own site. Next, the return address printed on the mailpiece (often a mail house or payment box, so less sure). A headquarters address is a last resort. Tell the person which ones are guesses. Two to five lines.
 
@@ -79,10 +79,10 @@ One letter per remaining sender, all from the same layout. Write a short Python 
 Use only Helvetica and Helvetica-Bold, 11 point, black. Nothing else goes on the page: no logo, no lines, no page numbers, no extra date or name.
 
 1. **Return address** (the household's, usually 3 lines): Helvetica 11, left edge x = 43.2. First baseline y = 748.8, each next line 14 points lower (734.8, 720.8).
-2. **Recipient address** (the window box): Helvetica 11, left edge x = 78. With n lines, line i (counting from 0) has its baseline at y = 792 − (202.6 − 16 × (n − 1 − i) + 9). So the last line's baseline is always y = 580.4, and the lines above it are 16 points apart (596.4, 612.4, 628.4, 644.4). Every line must end before x = 280: check with `stringWidth(line, "Helvetica", 11) + 78 < 280`. If a line is too long, shorten it (abbreviations like "Attn:", "Dept", "P.O. Box"), never shrink the font or move the box.
+2. **Recipient address** (the window box): Helvetica 11, left edge x = 78. With n lines, line i (counting from 0) has its baseline at y = 792 − (202.6 − 16 × (n − 1 − i) + 9). So the last line's baseline is always y = 580.4, and the lines above it are 16 points apart (596.4, 612.4, 628.4, 644.4). Every line must end before x = 280: measure each line's width in Helvetica 11 with reportlab's string width function, add 78, and check the total is under 280. If a line is too long, shorten it (abbreviations like "Attn:", "Dept", "P.O. Box"), never shrink the font or move the box.
 3. **Date**, written out (January 5, 2027): Helvetica 11 at x = 72, y = 543.6.
 4. **Subject line**: Helvetica-Bold 11 at x = 72, y = 514.8. Its width must stay under 468 points.
-5. **Body**: reportlab `Paragraph`s with `ParagraphStyle(fontName="Helvetica", fontSize=11, leading=15, spaceAfter=10)`, flowed into a `Frame(72, 57.6, 468, 439.2, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=6)` (its top edge is y = 496.8). The paragraphs are the letter's paragraphs below, then "Sincerely,", then one paragraph with the signer's name, a line break (`<br/>`), and the signer note (for example "for the household at 123 Main St"). Escape `&`, `<` and `>` in any text you put in a Paragraph. After `frame.addFromList(paras, canvas)`, the list must be empty; if anything is left over, the letter is too long, so stop and fix it rather than adding a page.
+5. **Body**: reportlab paragraphs in Helvetica 11 with a leading of 15 and 10 points of space after each, flowed into one frame at x = 72, y = 57.6, 468 wide and 439.2 high, with no left, right or top padding and 6 points of bottom padding (its top edge is y = 496.8). The paragraphs are the letter's paragraphs below, then "Sincerely,", then one paragraph with the signer's name, a line break, and the signer note (for example "for the household at 123 Main St"). reportlab reads ampersands and angle brackets in paragraph text as markup, so escape them in any names or addresses. After the frame takes the paragraphs, none may be left over; if any are, the letter is too long, so stop and fix it rather than adding a page.
 
 ### Letter text (use these words exactly)
 
@@ -112,8 +112,8 @@ PRIVACY = "If a privacy law where I live gives me the right to opt out of the sa
 
 ### Files to make
 
-- One PDF per letter, named `Opt-out letter - SENDER.pdf` (replace any of `\ / : * ? " < > |` in the sender's name with `-`).
-- One combined PDF with every letter in order, one page each, named `Mail batch - N pieces.pdf`, where N is the page count. Put all of these files together in one new, empty folder.
+- One PDF per letter, named "Opt-out letter - SENDER.pdf" (replace any character in the sender's name that file names don't allow with a dash).
+- One combined PDF with every letter in order, one page each, named "Mail batch - N pieces.pdf", where N is the page count. Put all of these files together in one new, empty folder.
 - A signed one-page OptOutPrescreen permanent form can go at the end of the combined PDF as one more piece. In our test, its printed address sat in the same window spot. Check any other form before adding it.
 
 ### Check before you show anything (required)
@@ -121,14 +121,14 @@ PRIVACY = "If a privacy law where I live gives me the right to opt out of the sa
 Run these checks with code on the files you made, and fix and rebuild until every one passes. Tell the person only that the checks passed, or what you fixed.
 
 1. Every single-letter PDF has exactly one page, and the combined PDF has exactly as many pages as letters (plus any form).
-2. On every page, read the text positions back (pypdf `extract_text(visitor_text=...)` gives each string's x and y). The recipient lines are at x = 78, their baselines are 16 points apart, and the last one is at y = 580.4 (within half a point). No other text sits between x = 70 and x = 290 and between y = 570 and y = 660.
+2. On every page, read the text positions back (pypdf's text extraction can report each string's x and y). The recipient lines are at x = 78, their baselines are 16 points apart, and the last one is at y = 580.4 (within half a point). No other text sits between x = 70 and x = 290 and between y = 570 and y = 660.
 3. The page's text contains the subject, NAMES, ADDRESS and "Sincerely," for that letter, and nothing past the signer note.
 
 LetterStream splits one combined PDF by a fixed page count per recipient, so a two-page letter or a moved address breaks the whole batch.
 
 ## Step 5: Give the price up front, then let them choose
 
-Say the count and the total before anything else, for example: "21 letters. LetterStream lists $1.27 a letter, printing, envelope and First-Class postage included, so about $26.67. No account fee or minimum." Check the price on letterstream.com/mailing/pricing first if you can, since it changes; the exact total shows in LetterStream's cart before payment. Add DMAchoice's $6 if they want it.
+Say the count and the total before anything else, for example: "21 letters. LetterStream lists 1.27 dollars a letter, printing, envelope and First-Class postage included, so about 26.67 dollars. No account fee or minimum." Check the price on letterstream.com/mailing/pricing first if you can, since it changes; the exact total shows in LetterStream's cart before payment. Add DMAchoice's 6 dollars if they want it.
 
 Then offer two choices:
 
