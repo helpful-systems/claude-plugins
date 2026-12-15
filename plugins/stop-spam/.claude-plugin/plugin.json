@@ -1,9 +1,10 @@
 {
   "name": "stop-spam",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Clears junk email and junk postal mail for a household.",
   "author": {
     "name": "helpful systems"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./icon.png"
 }
