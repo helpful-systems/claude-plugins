@@ -4,7 +4,7 @@ A Claude plugin that clears junk email and junk postal mail for one household in
 
 What it does:
 
-1. Finds marketing email from the last 60 days, sorts senders into unsubscribe, ask and keep lists, and unsubscribes from the ones you approve.
+1. Finds marketing email from the last 60 days, sorts senders into unsubscribe, ask, keep and spam lists, and unsubscribes from the ones you approve.
 2. Reads your USPS Informed Delivery scans to find postal junk: catalogs, credit offers, donation mailers and mail for former residents.
 3. Points out free online opt-outs (OptOutPrescreen.com, DMAchoice.org, a company's own form).
 4. Builds one-page opt-out letters with `scripts/make_letters.py`, quotes the mailing cost up front, then either hands you PDFs to print or mails them through LetterStream.
