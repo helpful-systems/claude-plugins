@@ -7,20 +7,20 @@ What it does:
 1. Finds marketing email from the last 60 days, sorts senders into unsubscribe, ask, keep and spam lists, and unsubscribes from the ones you approve.
 2. Reads your USPS Informed Delivery scans to find postal junk: catalogs, credit offers, donation mailers and mail for former residents.
 3. Points out free online opt-outs (OptOutPrescreen.com, DMAchoice.org, a company's own form).
-4. Builds one-page opt-out letters with `scripts/make_letters.py`, quotes the mailing cost up front, then either hands you PDFs to print or mails them through LetterStream.
+4. Builds one-page opt-out letters (Claude writes a short program from the exact layout in the skill and checks every page), quotes the mailing cost up front, then either hands you PDFs to print or mails them through LetterStream.
 
 ## Setup
 
 - A mail connector (Gmail or Outlook) for your inbox.
 - USPS Informed Delivery turned on, for the postal half.
-- `python3 -m pip install "reportlab>=4,<6" "pypdf>=4,<7"` to build the letters.
+- Code execution on, so Claude can build the letters with reportlab and pypdf (it installs them if needed).
 
 ## What it reads, sends and fetches
 
 - Reads your mail through your mail connector: marketing mail from the last 60 days and Informed Delivery digests.
 - With your yes: opens or POSTs to senders' unsubscribe links, and sends unsubscribe emails from your account where a sender only offers that.
 - Visits letterstream.com, optoutprescreen.com, dmachoice.org and companies' own opt-out pages.
-- Runs scripts/make_letters.py on your computer. It makes PDFs and sends nothing.
+- Writes and runs a short Python program to make the letter PDFs. It sends nothing.
 - If you choose LetterStream: uploads one PDF of the letters (your names, your address and the companies' addresses) to your LetterStream account.
 
 Nothing goes anywhere else. No analytics or tracking.

@@ -62,22 +62,69 @@ These cost nothing (or little) and cover many senders at once. Tell the person w
 
 ## Step 4: Write the letters
 
-One letter per remaining sender. Use `scripts/make_letters.py` with a JSON file shaped like `templates/letters.example.json`.
+One letter per remaining sender, all from the same layout. Write a short Python program yourself with reportlab and pypdf (`python3 -m pip install "reportlab>=4,<6" "pypdf>=4,<7"`; if pip refuses, make a virtual environment first with `python3 -m venv .venv && . .venv/bin/activate`). Follow the numbers below exactly. They are what lets a mail service read the address and split the batch, so don't round, restyle or "improve" them.
 
-- **Kinds:** `house` (stop marketing to our address), `credit` (adds "prescreened offers, put us on your do-not-solicit list"), `org` (stop solicitations, send only essential membership notices), `former` (this person or business isn't here, update your records).
-- **Recipient address:** first, a mailing address from the company's privacy or opt-out page on its own site. Next, the return address printed on the mailpiece (often a mail house or payment box, so less sure). A headquarters address is a last resort. Tell the person which ones are guesses.
-- **Names:** list every household name and spelling in `household_names`, plus "Current Resident". This catches mail to anyone at the address.
-- **Every letter is exactly one page.** The script refuses anything longer. LetterStream splits one combined PDF by a fixed page count per recipient, so a two-page letter breaks the batch.
-- **Address spot:** the script puts the recipient's address where envelope windows and mail services look (about 1.1 inches from the left, ending about 2.8 inches from the top, under 3.9 inches wide). In our test, this matched where the OptOutPrescreen permanent form prints its address, so a signed copy of that one-page form can join the batch through `extra_pages`. Check any other form before adding it.
+**Pick a kind for each sender:**
+- `house`: stop marketing mail to our address.
+- `credit`: the same, plus prescreened credit offers and their do-not-solicit list.
+- `org`: stop solicitations from a charity, museum or place they belong to; send only essential membership notices.
+- `former`: someone named on the mail isn't at this address.
 
-Run it:
+**Recipient address:** first, a mailing address from the company's privacy or opt-out page on its own site. Next, the return address printed on the mailpiece (often a mail house or payment box, so less sure). A headquarters address is a last resort. Tell the person which ones are guesses. Two to five lines.
 
-```
-python3 -m pip install "reportlab>=4,<6" "pypdf>=4,<7"
-python3 /path/to/stop-spam/scripts/make_letters.py letters.json "Opt-out letters"
-```
+**Names:** NAMES is every household name and spelling, then "Current Resident", for example: Alex Rivera, Sam Rivera (also Samantha Rivera), and "Current Resident". ADDRESS is the household address on one line.
 
-If pip refuses (externally managed Python), make a virtual environment first: `python3 -m venv .venv && . .venv/bin/activate`. Use the skill folder's full path, and a new, empty output folder each run (the script refuses a folder that already has PDFs). It writes one PDF per letter, one merged PDF of every piece, and a price estimate. Look at a page or two before you show them.
+### Page layout (US Letter, 612 x 792 points, origin at the bottom left)
+
+Use only Helvetica and Helvetica-Bold, 11 point, black. Nothing else goes on the page: no logo, no lines, no page numbers, no extra date or name.
+
+1. **Return address** (the household's, usually 3 lines): Helvetica 11, left edge x = 43.2. First baseline y = 748.8, each next line 14 points lower (734.8, 720.8).
+2. **Recipient address** (the window box): Helvetica 11, left edge x = 78. With n lines, line i (counting from 0) has its baseline at y = 792 − (202.6 − 16 × (n − 1 − i) + 9). So the last line's baseline is always y = 580.4, and the lines above it are 16 points apart (596.4, 612.4, 628.4, 644.4). Every line must end before x = 280: check with `stringWidth(line, "Helvetica", 11) + 78 < 280`. If a line is too long, shorten it (abbreviations like "Attn:", "Dept", "P.O. Box"), never shrink the font or move the box.
+3. **Date**, written out (January 5, 2027): Helvetica 11 at x = 72, y = 543.6.
+4. **Subject line**: Helvetica-Bold 11 at x = 72, y = 514.8. Its width must stay under 468 points.
+5. **Body**: reportlab `Paragraph`s with `ParagraphStyle(fontName="Helvetica", fontSize=11, leading=15, spaceAfter=10)`, flowed into a `Frame(72, 57.6, 468, 439.2, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=6)` (its top edge is y = 496.8). The paragraphs are the letter's paragraphs below, then "Sincerely,", then one paragraph with the signer's name, a line break (`<br/>`), and the signer note (for example "for the household at 123 Main St"). Escape `&`, `<` and `>` in any text you put in a Paragraph. After `frame.addFromList(paras, canvas)`, the list must be empty; if anything is left over, the letter is too long, so stop and fix it rather than adding a page.
+
+### Letter text (use these words exactly)
+
+PRIVACY = "If a privacy law where I live gives me the right to opt out of the sale or sharing of personal information, please treat this letter as that request."
+
+**house**. Subject: "Re: Please remove our address from your postal mailing lists"
+1. To whom it may concern,
+2. Please remove our address, ADDRESS, from all of your postal marketing and advertising mailing lists, and stop sending promotional mail, catalogs, coupons and offers there. This applies to mail addressed to NAMES.
+3. Please also do not sell, rent or share our names or address with other companies for marketing purposes. PRIVACY
+4. Thank you for taking care of this.
+
+**credit**. Subject: same as house. Paragraphs 1 to 3 of house, then:
+4. This includes prescreened and preapproved credit and loan offers. Please add our names and address to your internal do-not-solicit list for all marketing by mail.
+5. Thank you for taking care of this.
+
+**org**. Subject: "Re: Please stop solicitations and promotional mail to our address"
+1. To whom it may concern,
+2. Please stop sending fundraising appeals, donation requests, solicitations, newsletters, catalogs and other promotional mail to our address, ADDRESS. This applies to mail addressed to NAMES.
+3. If we hold a membership or account with you, please send only essential account notices, such as a renewal notice, and nothing else. Please do not sell, rent, trade or exchange our names or address with any other organization. PRIVACY
+4. Thank you for taking care of this.
+
+**former** (WHO is the name on the mail). Subject: "Re: WHO is not at this address"
+1. To whom it may concern,
+2. You have been sending mail addressed to WHO to ADDRESS. WHO is not at this address. Please update your records and stop sending mail for WHO to this address.
+3. Please also remove this address from your marketing mailing lists, including mail addressed to NAMES, and do not sell, rent or share it for marketing purposes.
+4. Thank you for taking care of this.
+
+### Files to make
+
+- One PDF per letter, named `Opt-out letter - SENDER.pdf` (replace any of `\ / : * ? " < > |` in the sender's name with `-`).
+- One combined PDF with every letter in order, one page each, named `Mail batch - N pieces.pdf`, where N is the page count. Put all of these files together in one new, empty folder.
+- A signed one-page OptOutPrescreen permanent form can go at the end of the combined PDF as one more piece. In our test, its printed address sat in the same window spot. Check any other form before adding it.
+
+### Check before you show anything (required)
+
+Run these checks with code on the files you made, and fix and rebuild until every one passes. Tell the person only that the checks passed, or what you fixed.
+
+1. Every single-letter PDF has exactly one page, and the combined PDF has exactly as many pages as letters (plus any form).
+2. On every page, read the text positions back (pypdf `extract_text(visitor_text=...)` gives each string's x and y). The recipient lines are at x = 78, their baselines are 16 points apart, and the last one is at y = 580.4 (within half a point). No other text sits between x = 70 and x = 290 and between y = 570 and y = 660.
+3. The page's text contains the subject, NAMES, ADDRESS and "Sincerely," for that letter, and nothing past the signer note.
+
+LetterStream splits one combined PDF by a fixed page count per recipient, so a two-page letter or a moved address breaks the whole batch.
 
 ## Step 5: Give the price up front, then let them choose
 
