@@ -22,7 +22,7 @@ stop-spam helps clear junk email and junk postal mail for one household. While i
 - **Senders' unsubscribe links**: Claude opens or posts to them. Where a sender only offers email, it sends an unsubscribe email from your account.
 - **Companies' own opt-out forms**: Claude fills them in with your names and address.
 - **LetterStream** (letterstream.com), only if you choose it: Claude uploads one PDF of the opt-out letters, which holds your names, your address and the companies' addresses, to your own LetterStream account. LetterStream handles it under its own privacy policy.
-- **PyPI** (pypi.org): to build the letter PDFs, Claude may install the open-source libraries reportlab and pypdf. This download sends none of your data.
+- **pypi.org**: if Claude's code environment lacks the open-source reportlab or pypdf libraries it uses for the letter PDFs, it may fetch them from there. That sends none of your data.
 
 Claude also visits optoutprescreen.com and dmachoice.org to tell you about their opt-outs. You fill in those sites yourself.
 

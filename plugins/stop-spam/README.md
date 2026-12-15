@@ -9,11 +9,11 @@ What it does:
 3. Points out free online opt-outs (OptOutPrescreen.com, DMAchoice.org, a company's own form).
 4. Builds one-page opt-out letters (Claude writes a short program from the exact layout in the skill and checks every page), quotes the mailing cost up front, then either hands you PDFs to print or mails them through LetterStream.
 
-## Setup
+## What you need
 
 - A mail connector (Gmail or Outlook) for your inbox.
 - USPS Informed Delivery turned on, for the postal half.
-- Code execution on, so Claude can build the letters with the reportlab and pypdf Python libraries.
+- Code execution on, so Claude can make the letter PDFs.
 
 ## What it reads, sends and fetches
 
@@ -21,7 +21,7 @@ What it does:
 - With your yes: opens or POSTs to senders' unsubscribe links, and sends unsubscribe emails from your account where a sender only offers that.
 - Visits letterstream.com, optoutprescreen.com, dmachoice.org and companies' own opt-out pages.
 - With your yes: fills in companies' own opt-out forms with your names and address.
-- Downloads the open-source reportlab and pypdf libraries from pypi.org if they're missing, then writes and runs a short Python program to make the letter PDFs. The program itself sends nothing.
+- Writes and runs a short Python program to make the letter PDFs. The program sends nothing.
 - If you choose LetterStream: signs in through your password manager if you allow it (otherwise you sign in), and uploads one PDF of the letters (your names, your address and the companies' addresses) to your LetterStream account.
 - Keeps a plain list of the senders handled, with the date, in your chat or files, so a later check knows what was done.
 

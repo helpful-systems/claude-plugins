@@ -62,7 +62,7 @@ These cost nothing (or little) and cover many senders at once. Tell the person w
 
 ## Step 4: Write the letters
 
-One letter per remaining sender, all from the same layout. Write a short Python program yourself with the reportlab library (version 4 or 5) and the pypdf library (version 4, 5 or 6). If either is missing, add it, in a virtual environment if the system Python refuses. Follow the numbers below exactly. They are what lets a mail service read the address and split the batch, so don't round, restyle or "improve" them.
+One letter per remaining sender, all from the same layout. Write a short Python program yourself with the reportlab and pypdf libraries. Follow the numbers below exactly. They are what lets a mail service read the address and split the batch, so don't round, restyle or "improve" them.
 
 **Pick a kind for each sender:**
 - house: stop marketing mail to our address.
@@ -132,8 +132,8 @@ Say the count and the total before anything else, for example: "21 letters. Lett
 
 Then offer two choices:
 
-1. **Print and mail them yourself.** Give them the merged PDF (one letter per page) and the single PDFs, as files they can download from the chat. Cost is an envelope and a First-Class stamp each. Print at 100% scale, fold in thirds, and use #10 single-window envelopes so the address shows, or copy the address onto plain envelopes. Signing by hand is optional.
-2. **Send through LetterStream.** You do the setup, they do three small things.
+1. **Print and mail them yourself.** Give them the merged PDF (one letter per page) and the single PDFs, as files in the chat. Cost is an envelope and a First-Class stamp each. Print at 100% scale, fold in thirds, and use #10 single-window envelopes so the address shows, or copy the address onto plain envelopes. Signing by hand is optional.
+2. **Send through LetterStream.** You prepare the order, they do three small things.
 
 ## Step 6: LetterStream
 
